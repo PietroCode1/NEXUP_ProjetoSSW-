@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%- include('../partials/menu-personal') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+     <%
+    const nomeContato = String(outro.nome || '').trim();
+    const iniciais = nomeContato
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(p => p.charAt(0).toUpperCase())
+        .join('');
+%>
+
+<div class="chat-user">
+    <div class="chat-avatar">
+        <%= iniciais %>
+    </div>
+
+    <div class="chat-user-info">
+        <h3><%= outro.nome %></h3>
+        <span class="status" id="chat-status" data-url="<%= base %>/status">Offline</span>
+    </div>
+</div>
+      <p class="texto-cartao"><a class="voltar" href="/personal/alunos">Voltar pra lista</a></p>
+
+      <%- include('../partials/chat-caixa', { base }) %>
+    </div>
+  </main>
+</body>
+</html>

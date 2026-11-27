@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+  <%- include('partials/menu') %>
+
+  <section class="hero">
+    
+    <div class="camada"></div>
+
+    <main class="conteudo">
+      <div class="cartao">
+        <a class="logo-pequena" href="/">NEX<span>UP</span></a>
+        <h2>Olá, <%= usuario.nome %>!</h2>
+        <p class="texto-cartao">Você entrou na sua conta NEXUP.</p>
+      </div>
+    </main>
+  </section>
+
+</body>
+</html>

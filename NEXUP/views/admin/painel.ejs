@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel do administrador | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%- include('../partials/menu-admin') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2>Painel do administrador</h2>
+      <p class="texto-cartao">Olá, <%= usuario.nome.trim().split(' ')[0] %>.</p>
+
+      <div class="contadores">
+        <div class="contador">
+          <strong><%= alunosAtivos %></strong>
+          <span>alunos ativos</span>
+        </div>
+        <div class="contador">
+          <strong><%= alunosInativos %></strong>
+          <span>alunos inativos</span>
+        </div>
+        <div class="contador">
+          <strong><%= matriculasVigentes %></strong>
+          <span>matrículas vigentes</span>
+        </div>
+        <div class="contador">
+          <strong><%= pagamentosPendentes %></strong>
+          <span>pagamentos pendentes</span>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <a class="botao" href="/admin/alunos">Gerenciar alunos</a>
+        <a class="botao botao-sec sec-painel" href="/admin/planos">Planos</a>
+        <a class="botao botao-sec sec-painel" href="/admin/personais">Personais</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

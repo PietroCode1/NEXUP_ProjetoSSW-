@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esqueci a senha | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page pagina-login">
+  <section class="hero">
+    <div class="camada"></div>
+
+    <main class="conteudo">
+      <div class="cartao">
+        <a class="logo-pequena" href="/">NEX<span>UP</span></a>
+        <h2>Esqueci a senha</h2>
+        <p class="texto-cartao">Confirme seus dados pra criar uma senha nova.</p>
+
+        <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+
+        <form action="/esqueci-senha" method="POST">
+          <label>E-mail
+            <input type="email" name="email" maxlength="120" value="<%= valores.email || '' %>" required autofocus />
+          </label>
+          <label>CPF
+            <input type="text" name="cpf" maxlength="14" inputmode="numeric" value="<%= valores.cpf || '' %>" required />
+          </label>
+          <label>Nova senha
+            <input type="password" name="senha" maxlength="200" autocomplete="new-password" required />
+          </label>
+          <label>Confirmar nova senha
+            <input type="password" name="confirmar" maxlength="200" autocomplete="new-password" required />
+          </label>
+          <button type="submit">Salvar nova senha</button>
+        </form>
+
+        <p class="link-troca"><a href="/login">Voltar pro login</a></p>
+      </div>
+    </main>
+  </section>
+</body>
+</html>

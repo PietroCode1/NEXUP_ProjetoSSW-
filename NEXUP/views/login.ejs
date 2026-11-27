@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrar | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page pagina-login">
+  <section class="hero">
+   
+    <div class="camada"></div>
+
+    <main class="conteudo">
+      <div class="cartao">
+        <a class="logo-pequena" href="/">NEX<span>UP</span></a>
+        <h2>Entrar</h2>
+
+        <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+        <% if (ok) { %><p class="aviso sucesso"><%= ok %></p><% } %>
+
+        <form action="/login" method="POST">
+          <label>E-mail ou CPF  
+            <input type="text" name="login" maxlength="120" autocomplete="username" required autofocus />
+          </label>
+          <label>Senha
+            <input type="password" name="senha" maxlength="200" autocomplete="current-password" required />
+          </label>
+          <button type="submit">Entrar</button>
+        </form>
+        <p class="link-troca"><a href="/esqueci-senha">Esqueci minha senha</a></p>
+        <p class="link-troca">Ainda não tem conta? <a href="/cadastro">Cadastre-se</a></p>
+      </div>
+     
+    </main>
+  </section>
+
+</body>
+</html>

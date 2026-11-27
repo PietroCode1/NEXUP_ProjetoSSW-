@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planos | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%- include('../partials/menu') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2>Escolha seu plano</h2>
+
+      <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+
+      <div class="planos">
+        <% planos.forEach(plano => { %>
+          <div class="plano">
+            <h3><%= plano.nome %></h3>
+            <p class="preco">R$ <%= plano.valor.toFixed(2).replace('.', ',') %></p>
+            <p><%= plano.descrição %></p>
+            <p><%= plano.beneficios %></p>
+            <form action="/matricular" method="POST">
+              <input type="hidden" name="planoId" value="<%= plano.id %>" />
+              <button type="submit">Escolher</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

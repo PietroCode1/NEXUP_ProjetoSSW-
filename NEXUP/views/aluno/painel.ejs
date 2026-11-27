@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu painel | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%
+    // "2026-11-05" vira "05/11/2026"
+    const br = (d) => d.split('-').reverse().join('/');
+    const reais = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+  %>
+  <%- include('../partials/menu') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2>Olá, <%= usuario.nome.trim().split(' ')[0] %>!</h2>
+
+      <% if (matricula) { %>
+        <p class="texto-cartao">
+          Plano: <strong><%= matricula.Plano.nome %></strong>
+          <span class="etiqueta <%= matricula.situacao === 'ativa' ? 'pago' : 'pendente' %>">
+            <%= matricula.situacao %>
+          </span>
+        </p>
+        <p class="texto-cartao">Início: <%= br(matricula.dataInicio) %></p>
+        <p class="texto-cartao">Vence em: <%= br(matricula.dataFim) %></p>
+        <p class="texto-cartao">Valor: <%= reais(matricula.valor) %></p>
+
+        <% if (diasRestantes !== null) { %>
+          <% if (diasRestantes < 0) { %>
+            <p class="aviso erro">Seu plano venceu em <%= br(matricula.dataFim) %>. Procure a recepção pra renovar.</p>
+          <% } else if (diasRestantes <= 7) { %>
+            <p class="aviso erro">
+              Seu plano vence <%= diasRestantes === 0 ? 'hoje' : 'em ' + diasRestantes + (diasRestantes === 1 ? ' dia' : ' dias') %>.
+            </p>
+          <% } else { %>
+            <p class="texto-cartao">Faltam <strong><%= diasRestantes %> dias</strong> pro seu plano vencer.</p>
+          <% } %>
+        <% } %>
+
+        <% if (proximoPagamento) { %>
+          <p class="aviso erro">
+            Pagamento pendente de <%= reais(proximoPagamento.valor) %>,
+            vencimento em <%= br(proximoPagamento.dataVencimento) %>.
+          </p>
+        <% } %>
+
+        <% if (matricula.situacao === 'pendente') { %>
+          <div class="acoes">
+            <a class="botao" href="/pagamentos">Pagar agora</a>
+          </div>
+        <% } %>
+
+        <% if (matricula.situacao === 'ativa' && diasRestantes >= 0) { %>
+          <div class="contadores">
+            <div class="contador">
+              <strong><%= treinosMes %></strong>
+              <span>treinos neste mês</span>
+            </div>
+            <div class="contador">
+              <strong><%= treinosTotal %></strong>
+              <span>treinos no total</span>
+            </div>
+          </div>
+
+          <% if (checkinHoje) { %>
+            <p class="aviso sucesso">Check-in de hoje feito. Bom treino!</p>
+          <% } else { %>
+            <form action="/checkin" method="POST">
+              <button type="submit">Fazer check-in</button>
+            </form>
+          <% } %>
+        <% } %>
+      <% } else { %>
+        <p class="texto-cartao">Você ainda não tem um plano.</p>
+        <a class="botao" href="/planos">Escolher plano</a>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

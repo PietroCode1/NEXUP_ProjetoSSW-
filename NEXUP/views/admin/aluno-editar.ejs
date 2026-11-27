@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar aluno | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%- include('../partials/menu-admin') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao">
+      <h2>Editar aluno</h2>
+
+      <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+
+      <form action="/admin/alunos/<%= aluno.id %>/editar" method="POST">
+        <label>Nome completo
+          <input type="text" name="nome" maxlength="120" value="<%= valores.nome %>" required />
+        </label>
+
+        <div class="grade">
+          <label>CPF
+            <input type="text" id="cpf" name="cpf" maxlength="14" inputmode="numeric" value="<%= valores.cpf %>" required />
+          </label>
+          <label>Data de nascimento
+            <input type="date" name="nascimento" value="<%= valores.nascimento %>" required />
+          </label>
+        </div>
+
+        <div class="grade">
+          <label>Telefone
+            <input type="tel" name="telefone" maxlength="16" placeholder="(11) 91234-5678" value="<%= valores.telefone %>" required />
+          </label>
+          <label>E-mail (é o login do aluno)
+            <input type="email" name="email" maxlength="120" value="<%= valores.email %>" required />
+          </label>
+        </div>
+
+        <label>Endereço (opcional)
+          <input type="text" name="endereco" maxlength="200" value="<%= valores.endereco %>" />
+        </label>
+
+        <div class="acoes">
+          <button type="submit">Salvar alterações</button>
+          <a class="botao botao-sec" href="/admin/alunos/<%= aluno.id %>">Cancelar</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      // deixa o CPF com pontos e traço enquanto digita
+      const campoCpf = document.getElementById('cpf');
+      const formatarCpf = () => {
+        let v = campoCpf.value.replace(/\D/g, '').slice(0, 11);
+        v = v.replace(/(\d{3})(\d)/, '$1.$2');
+        v = v.replace(/(\d{3})(\d)/, '$1.$2');
+        v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        campoCpf.value = v;
+      };
+      campoCpf.addEventListener('input', formatarCpf);
+      formatarCpf();
+    </script>
+  </main>
+</body>
+</html>

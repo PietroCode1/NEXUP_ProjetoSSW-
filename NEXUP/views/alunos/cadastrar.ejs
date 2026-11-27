@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page pagina-cadastro">
+  <section class="hero">
+   
+    <div class="camada"></div>
+
+    <main class="conteudo">
+      <div class="cartao cartao-largo">
+        <a class="logo-pequena" href="/">NEX<span>UP</span></a>
+        <h2>Criar conta</h2>
+
+        <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+
+        <form action="/cadastro" method="POST">
+          <label>Nome completo
+            <input type="text" name="nome" maxlength="120" autocomplete="name" value="<%= valores.nome || '' %>" required autofocus />
+          </label>
+
+          <div class="grade">
+            <label>CPF
+              <input type="text" id="cpf" name="cpf" maxlength="14" inputmode="numeric" placeholder="000.000.000-00" value="<%= valores.cpf || '' %>" required />
+            </label>
+            <label>Data de nascimento
+              <input type="date" name="nascimento" value="<%= valores.nascimento || '' %>" required />
+            </label>
+          </div>
+
+          <div class="grade">
+            <label>Telefone
+              <input type="tel" name="telefone" maxlength="16" placeholder="(11) 91234-5678" autocomplete="tel" value="<%= valores.telefone || '' %>" required />
+            </label>
+            <label>E-mail
+              <input type="email" name="email" maxlength="120" autocomplete="email" value="<%= valores.email || '' %>" required />
+            </label>
+          </div>
+
+          <label>Endereço (opcional)
+            <input type="text" name="endereco" maxlength="200" autocomplete="street-address" value="<%= valores.endereco || '' %>" />
+          </label>
+
+          <div class="grade">
+            <label>Senha
+              <input type="password" name="senha" minlength="8" maxlength="200" autocomplete="new-password" required />
+            </label>
+            <label>Repita a senha
+              <input type="password" name="confirmar" minlength="8" maxlength="200" autocomplete="new-password" required />
+            </label>
+          </div>
+
+          <button type="submit">Cadastrar</button>
+        </form>
+
+        <p class="link-troca">Já tem conta? <a href="/login">Entrar</a></p>
+      </div>
+    </main>
+  </section>
+
+ <script>
+  const campoCpf = document.getElementById("cpf");
+
+  
+  campoCpf.addEventListener("input", () => {
+    let v = campoCpf.value.replace(/\D/g, "").slice(0, 11);
+    v = v.replace(/(\d{3})(\d)/, "$1.$2");
+    v = v.replace(/(\d{3})(\d)/, "$1.$2");
+    v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    campoCpf.value = v;
+    campoCpf.setCustomValidity("");
+  });
+
+
+  function cpfValido(cpf) {
+    cpf = cpf.replace(/\D/g, "");
+    if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
+
+    for (let t = 9; t < 11; t++) {
+      let soma = 0;
+      for (let i = 0; i < t; i++) {
+        soma += cpf[i] * (t + 1 - i);
+      }
+      let digito = ((soma * 10) % 11) % 10;
+      if (digito != cpf[t]) return false;
+    }
+    return true;
+  }
+
+  campoCpf.addEventListener("blur", () => {
+    if (campoCpf.value && !cpfValido(campoCpf.value)) {
+      campoCpf.setCustomValidity("CPF inválido");
+      campoCpf.reportValidity();
+    } else {
+      campoCpf.setCustomValidity("");
+    }
+  });
+</script>
+</body>
+</html>

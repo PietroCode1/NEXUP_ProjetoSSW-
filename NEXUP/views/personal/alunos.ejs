@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meus alunos | NEXUP</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="page personal-area">
+  <%- include('../partials/menu-personal') %>
+
+  <main class="personal-main">
+    <section class="personal-page-heading">
+      <div>
+        <span class="personal-eyebrow">GESTÃO DE ALUNOS</span>
+        <h1>Meus alunos</h1>
+        <p>Acompanhe seus alunos, acesse os treinos e mantenha contato.</p>
+      </div>
+      <div class="students-total"><strong><%= vinculos.length %></strong><span>alunos vinculados</span></div>
+    </section>
+
+    <% if (vinculos.length === 0) { %>
+      <section class="personal-empty">
+        <span class="empty-icon">♙</span>
+        <h2>Nenhum aluno por enquanto</h2>
+        <p>Quando um aluno escolher você como professor, ele aparecerá nesta lista.</p>
+      </section>
+    <% } else { %>
+      <section class="student-grid">
+        <% vinculos.forEach(v => { %>
+          <article class="student-card">
+            <div class="student-card-top">
+              <span class="student-avatar"><%= v.Aluno.nome.trim().charAt(0).toUpperCase() %></span>
+              <span class="student-status">Vinculado</span>
+            </div>
+            <h2><%= v.Aluno.nome %></h2>
+            <p class="student-since">Aluno desde <%= new Date(v.createdAt).toLocaleDateString('pt-BR') %></p>
+            <div class="student-card-actions">
+              <a class="student-primary" href="/personal/alunos/<%= v.Aluno.id %>">Ver treinos <span>→</span></a>
+              <a class="student-chat" href="/personal/chat/<%= v.Aluno.id %>">Conversar
+                <% if (novas[v.AlunoId] > 0) { %><span class="student-unread"><%= novas[v.AlunoId] %></span><% } %>
+              </a>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+    <% } %>
+  </main>
+</body>
+</html>

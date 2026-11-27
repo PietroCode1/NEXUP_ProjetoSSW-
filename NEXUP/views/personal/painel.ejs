@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do professor | NEXUP</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="page personal-area">
+  <%- include('../partials/menu-personal') %>
+
+  <main class="personal-main">
+    <section class="personal-welcome">
+      <div>
+        <span class="personal-eyebrow">ÁREA DO PROFESSOR</span>
+        <h1>Olá, <%= personal.nome.trim().split(' ')[0] %>!</h1>
+        <p>Gerencie seus alunos e acompanhe seus treinos em um só lugar.</p>
+        <span class="personal-specialty"><%= personal.especialidade %></span>
+      </div>
+      <div class="welcome-mark" aria-hidden="true">N</div>
+    </section>
+
+    <section class="personal-section">
+      <div class="section-heading">
+        <div>
+          <span class="personal-eyebrow">VISÃO GERAL</span>
+          <h2>Resumo da sua área</h2>
+          <p>Veja como está sua rotina na NEXUP.</p>
+        </div>
+      </div>
+
+      <div class="personal-stats">
+        <article class="personal-stat">
+          <span class="stat-icon">♙</span>
+          <div><strong><%= totalAlunos %></strong><span>Alunos vinculados</span></div>
+          <small>Seus alunos</small>
+        </article>
+        <article class="personal-stat">
+          <span class="stat-icon">▤</span>
+          <div><strong><%= treinosCriados %></strong><span>Treinos criados</span></div>
+          <small>Planos de treino</small>
+        </article>
+        <article class="personal-stat">
+          <span class="stat-icon">✉</span>
+          <div><strong><%= mensagensNovas %></strong><span>Mensagens novas</span></div>
+          <small>Não lidas</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="personal-quick">
+      <div>
+        <span class="personal-eyebrow">ACESSO RÁPIDO</span>
+        <h2>O que você deseja fazer?</h2>
+        <p>Acesse rapidamente as ferramentas do seu dia a dia.</p>
+      </div>
+      <a class="personal-action-card" href="/personal/alunos">
+        <span class="action-icon">♙</span>
+        <span><strong>Meus alunos</strong><small>Visualize seus alunos e gerencie os treinos.</small></span>
+        <b>→</b>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pagamentos | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%
+    const br = (d) => d ? d.split('-').reverse().join('/') : '-';
+    const reais = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+    const formas = { pix: 'Pix', cartao: 'Cartão', boleto: 'Boleto' };
+  %>
+  <%- include('../partials/menu') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2>Meus pagamentos</h2>
+
+      <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+
+      <% if (lista.length === 0) { %>
+        <p class="texto-cartao">Você ainda não tem pagamentos.</p>
+        <a class="botao" href="/planos">Escolher plano</a>
+      <% } else { %>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Plano</th>
+                <th>Valor</th>
+                <th>Vencimento</th>
+                <th>Pago em</th>
+                <th>Forma</th>
+                <th>Situação</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% lista.forEach(p => { %>
+                <tr>
+                  <td><%= p.Matricula.Plano.nome %></td>
+                  <td><%= reais(p.valor) %></td>
+                  <td><%= br(p.dataVencimento) %></td>
+                  <td><%= br(p.dataPagamento) %></td>
+                  <td><%= formas[p.forma] || '-' %></td>
+                  <td><span class="etiqueta <%= p.situacao %>"><%= p.situacao %></span></td>
+                  <td>
+                    <% if (p.situacao === 'pendente') { %>
+                      <form action="/pagar" method="POST" class="form-pagar">
+                        <input type="hidden" name="pagamentoId" value="<%= p.id %>" />
+                        <select name="forma" required>
+                          <option value="pix">Pix</option>
+                          <option value="cartao">Cartão</option>
+                          <option value="boleto">Boleto</option>
+                        </select>
+                        <button type="submit">Pagar</button>
+                      </form>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

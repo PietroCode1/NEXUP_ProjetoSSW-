@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personais | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%
+    const primeiroNome = (n) => n.trim().split(' ')[0];
+    const data = (d) => new Date(d).toLocaleDateString('pt-BR');
+  %>
+  <%- include('../partials/menu') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2>Personais da NEXUP</h2>
+      <p class="texto-cartao">Fale com um dos nossos profissionais pra montar um treino pra você.</p>
+
+      <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+      <% if (ok) { %><p class="aviso sucesso"><%= ok %></p><% } %>
+      <% if (!planoAtivo) { %>
+        <p class="aviso erro">Pra enviar mensagem pelo site, você precisa ter um plano ativo. O WhatsApp fica liberado pra todos.</p>
+      <% } %>
+
+      <% if (personais.length === 0) { %>
+        <p class="texto-cartao">Nenhum personal disponível no momento.</p>
+      <% } else { %>
+        <div class="planos">
+          <% personais.forEach(p => {
+            const texto = 'Olá, ' + primeiroNome(p.nome) + '! Sou ' + primeiroNome(usuario.nome) + ', aluno(a) da NEXUP, e queria conversar sobre treinos.';
+          %>
+            <div class="plano personal">
+              <div class="avatar"><%= primeiroNome(p.nome).charAt(0).toUpperCase() %></div>
+              <h3><%= p.nome %></h3>
+              <p class="especialidade"><%= p.especialidade %></p>
+              <p><%= p.bio %></p>
+
+              <a class="botao" target="_blank" rel="noopener"
+                 href="https://wa.me/55<%= p.telefone %>?text=<%= encodeURIComponent(texto) %>">Chamar no WhatsApp</a>
+<% if (meusPersonais.includes(p.id)) { %>
+  <span class="etiqueta ativo">Seu personal</span>
+  <a class="botao" href="/chat/<%= p.id %>">Abrir chat</a>
+<% } else if (planoAtivo) { %>
+  <form action="/personais/escolher" method="POST">
+    <input type="hidden" name="personalId" value="<%= p.id %>" />
+    <button type="submit">Escolher como meu personal</button>
+  </form>
+<% } %>
+              <% if (planoAtivo) { %>
+                <form action="/personais/contato" method="POST">
+                  <input type="hidden" name="personalId" value="<%= p.id %>" />
+                  <textarea name="mensagem" rows="3" maxlength="300" placeholder="Escreva sua mensagem..." required></textarea>
+                  <button type="submit">Enviar mensagem</button>
+                </form>
+              <% } %>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (mensagens.length > 0) { %>
+        <h3 class="subtitulo">Minhas mensagens</h3>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr><th>Personal</th><th>Mensagem</th><th>Enviada em</th><th>Situação</th></tr>
+            </thead>
+            <tbody>
+              <% mensagens.forEach(m => { %>
+                <tr>
+                  <td><%= m.Personal.nome %></td>
+                  <td><%= m.mensagem %></td>
+                  <td><%= data(m.createdAt) %></td>
+                  <td><span class="etiqueta <%= m.situacao %>"><%= m.situacao %></span></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

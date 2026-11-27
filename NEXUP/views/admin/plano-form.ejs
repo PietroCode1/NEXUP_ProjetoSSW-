@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plano | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%- include('../partials/menu-admin') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao">
+      <h2><%= plano ? 'Editar plano' : 'Novo plano' %></h2>
+
+      <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+
+      <form action="<%= plano ? '/admin/planos/' + plano.id + '/editar' : '/admin/planos/novo' %>" method="POST">
+        <label>Nome
+          <input type="text" name="nome" maxlength="60" value="<%= valores.nome || '' %>" required autofocus />
+        </label>
+
+        <div class="grade">
+          <label>Valor (R$)
+            <input type="text" name="valor" inputmode="decimal" placeholder="99,90" value="<%= valores.valor || '' %>" required />
+          </label>
+          <label>Duração (meses)
+            <input type="number" name="duracaoMeses" min="1" max="60" step="1" value="<%= valores.duracaoMeses || '' %>" required />
+          </label>
+        </div>
+
+        <label>Descrição (opcional)
+          <input type="text" name="descricao" maxlength="300" value="<%= valores.descricao || '' %>" />
+        </label>
+        <label>Benefícios (opcional)
+          <input type="text" name="beneficios" maxlength="300" value="<%= valores.beneficios || '' %>" />
+        </label>
+
+        <div class="acoes">
+          <button type="submit">Salvar</button>
+          <a class="botao botao-sec" href="/admin/planos">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

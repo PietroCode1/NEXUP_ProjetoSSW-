@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alunos | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%
+    const cpf = (c) => c.slice(0, 3) + '.' + c.slice(3, 6) + '.' + c.slice(6, 9) + '-' + c.slice(9);
+    const sit = (m) => (m.situacao === 'ativa' && m.dataFim < hoje) ? 'vencida' : m.situacao;
+  %>
+  <%- include('../partials/menu-admin') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2>Alunos</h2>
+
+      <form method="GET" action="/admin/alunos" class="form-busca">
+        <label>Buscar
+          <input type="text" name="busca" placeholder="Nome, CPF ou ID" value="<%= busca %>" />
+        </label>
+        <label>Situação
+          <select name="situacao">
+            <option value="todos" <%= situacao === 'todos' ? 'selected' : '' %>>Todos</option>
+            <option value="ativos" <%= situacao === 'ativos' ? 'selected' : '' %>>Ativos</option>
+            <option value="inativos" <%= situacao === 'inativos' ? 'selected' : '' %>>Inativos</option>
+          </select>
+        </label>
+        <button type="submit">Buscar</button>
+      </form>
+
+      <% if (alunos.length === 0) { %>
+        <p class="texto-cartao">Nenhum aluno encontrado.</p>
+      <% } else { %>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Plano</th>
+                <th>Matrícula</th>
+                <th>Aluno</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% alunos.forEach(a => { const m = ultima[a.id]; %>
+                <tr>
+                  <td><%= a.id %></td>
+                  <td><%= a.nome %></td>
+                  <td><%= cpf(a.cpf) %></td>
+                  <td><%= m ? m.Plano.nome : '-' %></td>
+                  <td>
+                    <% if (m) { %>
+                      <span class="etiqueta <%= sit(m) %>"><%= sit(m) %></span>
+                    <% } else { %>
+                      sem plano
+                    <% } %>
+                  </td>
+                  <td>
+                    <span class="etiqueta <%= a.ativo ? 'ativo' : 'inativo' %>"><%= a.ativo ? 'ativo' : 'inativo' %></span>
+                  </td>
+                  <td><a href="/admin/alunos/<%= a.id %>">Ver</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= aluno.nome %> | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%
+    const br = (d) => d ? d.split('-').reverse().join('/') : '-';
+    const reais = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+    const cpf = (c) => c.slice(0, 3) + '.' + c.slice(3, 6) + '.' + c.slice(6, 9) + '-' + c.slice(9);
+    const hora = (d) => new Date(d).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const sit = (m) => (m.situacao === 'ativa' && m.dataFim < hoje) ? 'vencida' : m.situacao;
+  %>
+  <%- include('../partials/menu-admin') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2><%= aluno.nome %></h2>
+      <% if (ok) { %><p class="aviso sucesso"><%= ok %></p><% } %>
+
+      <p class="texto-cartao dados-aluno">
+        ID <%= aluno.id %> · CPF <%= cpf(aluno.cpf) %> · Nascimento <%= br(aluno.nascimento) %><br />
+        Telefone <%= aluno.telefone %> · E-mail <%= aluno.email %><br />
+        Endereço <%= aluno['endereço'] || '-' %><br />
+        Situação: <span class="etiqueta <%= aluno.ativo ? 'ativo' : 'inativo' %>"><%= aluno.ativo ? 'ativo' : 'inativo' %></span>
+      </p>
+
+      <div class="acoes">
+        <a class="botao botao-sec" href="/admin/alunos">Voltar</a>
+        <a class="botao" href="/admin/alunos/<%= aluno.id %>/editar">Editar dados</a>
+        <% if (aluno.ativo) { %>
+          <form class="form-pagar" action="/admin/alunos/<%= aluno.id %>/inativar" method="POST" onsubmit="return confirm('Inativar este aluno? Ele não vai poder fazer check-in nem contratar plano.')">
+           <button type="submit" class="botao-perigo">Inativar aluno</button>
+          </form>
+        <% } else { %>
+          <form class="form-pagar" action="/admin/alunos/<%= aluno.id %>/reativar" method="POST">
+            <button type="submit">Reativar aluno</button>
+          </form>
+        <% } %>
+      </div>
+
+      <h3 class="subtitulo">Matrículas</h3>
+      <% if (matriculas.length === 0) { %>
+        <p class="texto-cartao">Sem matrícula.</p>
+      <% } else { %>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead><tr><th>Plano</th><th>Início</th><th>Fim</th><th>Valor</th><th>Situação</th></tr></thead>
+            <tbody>
+              <% matriculas.forEach(m => { %>
+                <tr>
+                  <td><%= m.Plano.nome %></td>
+                  <td><%= br(m.dataInicio) %></td>
+                  <td><%= br(m.dataFim) %></td>
+                  <td><%= reais(m.valor) %></td>
+                  <td><span class="etiqueta <%= sit(m) %>"><%= sit(m) %></span></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+
+      <h3 class="subtitulo">Pagamentos</h3>
+      <% if (pagamentos.length === 0) { %>
+        <p class="texto-cartao">Nenhum pagamento.</p>
+      <% } else { %>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead><tr><th>Plano</th><th>Valor</th><th>Vencimento</th><th>Pago em</th><th>Situação</th></tr></thead>
+            <tbody>
+              <% pagamentos.forEach(p => { %>
+                <tr>
+                  <td><%= p.Matricula.Plano.nome %></td>
+                  <td><%= reais(p.valor) %></td>
+                  <td><%= br(p.dataVencimento) %></td>
+                  <td><%= br(p.dataPagamento) %></td>
+                  <td><span class="etiqueta <%= p.situacao %>"><%= p.situacao %></span></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+
+      <h3 class="subtitulo">Frequência (<%= checkinsTotal %> treinos no total)</h3>
+      <% if (checkins.length === 0) { %>
+        <p class="texto-cartao">Nenhuma entrada registrada.</p>
+      <% } else { %>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead><tr><th>Data</th><th>Horário</th></tr></thead>
+            <tbody>
+              <% checkins.forEach(c => { %>
+                <tr><td><%= br(c.data) %></td><td><%= hora(c.createdAt) %></td></tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

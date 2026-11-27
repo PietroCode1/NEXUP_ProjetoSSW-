@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%- include('../partials/menu-admin') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao">
+      <h2><%= personal ? 'Editar personal' : 'Novo personal' %></h2>
+
+      <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+
+      <form action="<%= personal ? '/admin/personais/' + personal.id + '/editar' : '/admin/personais/novo' %>" method="POST">
+        <label>Nome
+          <input type="text" name="nome" maxlength="100" value="<%= valores.nome || '' %>" required autofocus />
+        </label>
+        <label>Especialidade
+          <input type="text" name="especialidade" maxlength="100" placeholder="Ex: Musculação e hipertrofia" value="<%= valores.especialidade || '' %>" required />
+        </label>
+        <label>Telefone (WhatsApp)
+          <input type="tel" name="telefone" maxlength="16" placeholder="(11) 91234-5678" value="<%= valores.telefone || '' %>" required />
+        </label>
+        <label>Bio (opcional)
+          <input type="text" name="bio" maxlength="500" value="<%= valores.bio || '' %>" />
+        </label>
+
+        <% if (personal && personal.UsuarioId) { %>
+          <label>Login do personal
+            <input type="text" value="<%= valores.login || '' %>" disabled />
+          </label>
+          <label>Nova senha (deixe em branco pra não mudar)
+            <input type="password" name="senha" minlength="8" autocomplete="new-password" />
+          </label>
+        <% } else { %>
+          <label>Login do personal (e-mail)
+            <input type="email" name="login" maxlength="100" value="<%= valores.login || '' %>" required />
+          </label>
+          <label>Senha (mínimo 8 caracteres)
+            <input type="password" name="senha" minlength="8" autocomplete="new-password" required />
+          </label>
+        <% } %>
+
+        <div class="acoes">
+          <button type="submit">Salvar</button>
+          <a class="botao botao-sec" href="/admin/personais">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

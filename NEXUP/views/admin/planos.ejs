@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planos | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%- include('../partials/menu-admin') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2>Planos</h2>
+      <% if (ok) { %><p class="aviso sucesso"><%= ok %></p><% } %>
+      <%
+        const reais = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+        const meses = (n) => n + (n === 1 ? ' mês' : ' meses');
+      %>
+
+      <div class="acoes">
+        <a class="botao" href="/admin/planos/novo">Novo plano</a>
+      </div>
+
+      <% if (planos.length === 0) { %>
+        <p class="texto-cartao">Nenhum plano cadastrado.</p>
+      <% } else { %>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead><tr><th>Nome</th><th>Valor</th><th>Duração</th><th>Benefícios</th><th></th></tr></thead>
+            <tbody>
+              <% planos.forEach(p => { %>
+                <tr>
+                  <td><%= p.nome %></td>
+                  <td><%= reais(p.valor) %></td>
+                  <td><%= meses(p.duracaoMeses) %></td>
+                  <td><%= p.beneficios || '-' %></td>
+                  <td><a href="/admin/planos/<%= p.id %>/editar">Editar</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+      <p class="texto-cartao">Mudar o valor de um plano não altera as matrículas que já existem, só as novas.</p>
+    </div>
+  </main>
+</body>
+</html>

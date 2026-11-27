@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus treinos | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%- include('../partials/menu') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao cartao-aluno">
+      <h2>Meus treinos</h2>
+
+      <% if (treinos.length === 0) { %>
+        <p class="texto-cartao">Você ainda não tem treinos. Escolha um personal na aba Personais e peça pra ele montar o seu.</p>
+      <% } %>
+
+      <% treinos.forEach(t => { %>
+        <h3 class="subtitulo"><%= t.nome %></h3>
+        <p class="texto-cartao">Montado por <%= t.Personal.nome %></p>
+        <% if (t.observacao) { %><p class="texto-cartao"><%= t.observacao %></p><% } %>
+
+        <% if (t.ExercicioTreinos.length === 0) { %>
+          <p class="texto-cartao">Esse treino ainda não tem exercícios.</p>
+        <% } else { %>
+          <div class="tabela-rolagem">
+            <table class="tabela">
+              <thead><tr><th>Exercício</th><th>Séries</th><th>Repetições</th><th>Carga</th><th>Descanso</th></tr></thead>
+              <tbody>
+                <% t.ExercicioTreinos.forEach(e => { %>
+                  <tr>
+                    <td><%= e.exercicio %></td>
+                    <td><%= e.series %></td>
+                    <td><%= e.repeticoes %></td>
+                    <td><%= e.carga || '-' %></td>
+                    <td><%= e.descanso || '-' %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>

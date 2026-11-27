@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus dados | NEXUP academia</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="page">
+  <%
+    const br = (d) => d.split('-').reverse().join('/');
+    const fone = (t) => {
+      const d = String(t).replace(/\D/g, '');
+      if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+      if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+      return t;
+    };
+    const cpf = (c) => c.slice(0, 3) + '.' + c.slice(3, 6) + '.' + c.slice(6, 9) + '-' + c.slice(9);
+  %>
+  <%- include('../partials/menu') %>
+
+  <main class="conteudo conteudo-aluno">
+    <div class="cartao">
+      <h2>Meus dados</h2>
+
+      <% if (erro) { %><p class="aviso erro"><%= erro %></p><% } %>
+      <% if (ok) { %><p class="aviso sucesso"><%= ok %></p><% } %>
+
+      <form action="/meus-dados" method="POST">
+        <label>Nome
+          <input type="text" value="<%= aluno.nome %>" disabled />
+        </label>
+        <label>CPF
+          <input type="text" value="<%= cpf(aluno.cpf) %>" disabled />
+        </label>
+        <label>Data de nascimento
+          <input type="text" value="<%= br(aluno.nascimento) %>" disabled />
+        </label>
+        <label>E-mail
+          <input type="text" value="<%= aluno.email %>" disabled />
+        </label>
+
+        <label>Telefone
+          <input type="tel" name="telefone" maxlength="16" placeholder="(11) 91234-5678" autocomplete="tel" value="<%= fone(valores.telefone) %>" required />
+        </label>
+        <label>Endereço
+          <input type="text" name="endereco" maxlength="200" autocomplete="street-address" value="<%= valores.endereco %>" />
+        </label>
+
+        <button type="submit">Salvar alterações</button>
+      </form>
+
+      <p class="link-troca">Pra mudar nome, CPF ou e-mail, fale com a recepção da academia.</p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treinos do aluno | NEXUP</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="page personal-area">
+  <%- include('../partials/menu-personal') %>
+
+  <main class="personal-main">
+    <a class="personal-back" href="/personal/alunos">← Voltar para meus alunos</a>
+    <section class="personal-page-heading student-profile-heading">
+      <div class="student-profile">
+        <span class="student-avatar student-avatar-large"><%= aluno.nome.trim().charAt(0).toUpperCase() %></span>
+        <div>
+          <span class="personal-eyebrow">FICHA DO ALUNO</span>
+          <h1><%= aluno.nome %></h1>
+          <p>Organize os treinos e exercícios deste aluno.</p>
+        </div>
+      </div>
+      <a class="profile-chat-link" href="/personal/chat/<%= aluno.id %>">Abrir conversa ↗</a>
+    </section>
+
+    <% if (erro) { %><p class="personal-alert"><%= erro %></p><% } %>
+
+    <section class="personal-panel create-workout-panel">
+      <div class="panel-heading">
+        <div><span class="personal-eyebrow">NOVA ROTINA</span><h2>Criar treino</h2><p>Comece criando uma ficha para este aluno.</p></div>
+        <span class="panel-symbol">＋</span>
+      </div>
+      <form class="personal-form workout-create-form" action="/personal/alunos/<%= aluno.id %>/treinos" method="POST">
+        <label>Nome do treino
+          <input type="text" name="nome" maxlength="100" placeholder="Ex.: Treino A — Peito e tríceps" required />
+        </label>
+        <label>Observação <span>(opcional)</span>
+          <input type="text" name="observacao" maxlength="300" placeholder="Orientações gerais para o aluno" />
+        </label>
+        <button type="submit" class="personal-submit">Criar treino <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="personal-workouts">
+      <div class="workouts-heading">
+        <div><span class="personal-eyebrow">ACOMPANHAMENTO</span><h2>Treinos cadastrados</h2></div>
+        <span class="workout-count"><%= treinos.length %> treino(s)</span>
+      </div>
+
+      <% if (treinos.length === 0) { %>
+        <div class="personal-empty compact-empty">
+          <span class="empty-icon">▤</span>
+          <h2>Este aluno ainda não tem treinos</h2>
+          <p>Use o formulário acima para criar a primeira ficha.</p>
+        </div>
+      <% } %>
+
+      <% treinos.forEach((t, indice) => { %>
+        <article class="workout-card">
+          <div class="workout-card-heading">
+            <div class="workout-title-wrap">
+              <span class="workout-index"><%= String(indice + 1).padStart(2, '0') %></span>
+              <div><h3><%= t.nome %></h3><p><%= t.ExercicioTreinos.length %> exercício(s)</p></div>
+            </div>
+            <form class="delete-inline-form" action="/personal/treinos/<%= t.id %>/excluir" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este treino e todos os seus exercícios?')">
+              <button type="submit" class="personal-delete">Excluir treino</button>
+            </form>
+          </div>
+
+          <% if (t.observacao) { %><p class="workout-observation"><%= t.observacao %></p><% } %>
+
+          <% if (t.ExercicioTreinos.length === 0) { %>
+            <p class="no-exercises">Nenhum exercício adicionado a esta ficha ainda.</p>
+          <% } else { %>
+            <div class="exercise-table-wrap">
+              <table class="exercise-table">
+                <thead><tr><th>Exercício</th><th>Séries</th><th>Repetições</th><th>Carga</th><th>Descanso</th><th></th></tr></thead>
+                <tbody>
+                  <% t.ExercicioTreinos.forEach(e => { %>
+                    <tr>
+                      <td class="exercise-name"><%= e.exercicio %></td>
+                      <td><%= e.series %></td>
+                      <td><%= e.repeticoes %></td>
+                      <td><%= e.carga || '—' %></td>
+                      <td><%= e.descanso || '—' %></td>
+                      <td>
+                        <form class="delete-inline-form" action="/personal/exercicios/<%= e.id %>/excluir" method="POST" onsubmit="return confirm('Excluir este exercício?')">
+                          <button type="submit" class="exercise-delete" aria-label="Excluir exercício">×</button>
+                        </form>
+                      </td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          <% } %>
+
+          <details class="add-exercise">
+            <summary>＋ Adicionar exercício</summary>
+            <form class="personal-form exercise-form" action="/personal/treinos/<%= t.id %>/exercicios" method="POST">
+              <label class="field-wide">Exercício
+                <input type="text" name="exercicio" maxlength="100" placeholder="Ex.: Supino reto" required />
+              </label>
+              <label>Séries<input type="number" name="series" min="1" max="20" placeholder="4" required /></label>
+              <label>Repetições<input type="text" name="repeticoes" maxlength="20" placeholder="8 a 12" required /></label>
+              <label>Carga <span>(opcional)</span><input type="text" name="carga" maxlength="20" placeholder="20 kg" /></label>
+              <label>Descanso <span>(opcional)</span><input type="text" name="descanso" maxlength="20" placeholder="60s" /></label>
+              <button type="submit" class="personal-submit">Salvar exercício <span>→</span></button>
+            </form>
+          </details>
+        </article>
+      <% }) %>
+    </section>
+  </main>
+</body>
+</html>
